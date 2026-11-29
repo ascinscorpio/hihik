@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Собери подарок 🎁</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>Собери код — получи подарок 🎁</h1>
+    <p class="hint">Перетаскивай кусочки, чтобы восстановить QR-код.</p>
+
+    <!-- Игровое поле: сюда JS вставит перемешанные кусочки -->
+    <div id="board" class="board" aria-label="Поле пазла"></div>
+
+    <!-- Скрытый «правильный» QR, который увидит игрок после сборки -->
+    <div id="reveal" class="reveal hidden">
+      <h2>Готово! 🎉</h2>
+      <p>Отсканируй код телефоном — или нажми кнопку ниже.</p>
+
+      <!-- Твой настоящий QR -->
+      <img id="finalQr" src="qr.png" alt="QR-код на GitHub" class="final-qr" />
+
+      <!-- Запасная ссылка -->
+      <a id="finalLink" class="btn" href="#" target="_blank" rel="noopener">
+        Открыть ссылку на GitHub
+      </a>
+    </div>
+
+    <button id="resetBtn" class="btn secondary hidden">Собрать заново</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #0f1020;
+  color: #e9e9f2;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.app {
+  text-align: center;
+  padding: 24px;
+  max-width: 520px;
+}
+
+h1 { font-size: 1.5rem; margin-bottom: 8px; }
+
+.hint { color: #9a9ab5; margin-bottom: 24px; }
+
+/* Поле пазла: квадратная сетка N×N */
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* N = 4 */
+  gap: 4px;
+  width: min(80vw, 360px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 24px;
+  background: #1b1c33;
+  padding: 6px;
+  border-radius: 12px;
+  position: relative;
+}
+
+/* Кусочек QR-кода */
+.piece {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-repeat: no-repeat;
+  border-radius: 4px;
+  cursor: grab;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+}
+
+.piece:active { cursor: grabbing; }
+
+.piece.dragging {
+  opacity: 0.6;
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+}
+
+/* Финальный блок */
+.reveal { margin-top: 8px; }
+
+.final-qr {
+  width: min(70vw, 280px);
+  display: block;
+  margin: 16px auto;
+  border-radius: 12px;
+  background: #fff;
+  padding: 12px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: #6c5ce7;
+  color: #fff;
+  text-decoration: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn:hover { background: #5a4bd4; }
+
+.btn.secondary {
+  background: transparent;
+  border: 1px solid #6c5ce7;
+  color: #b3aaff;
+  margin-top: 12px;
+}
+
+.hidden { display: none !important; }
